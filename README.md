@@ -60,6 +60,10 @@ zoom-clone/
 
 # Core Functionalities
 
+## Backend Configuration
+
+Set `MONGO_URL` in the backend environment (for example, Render's Environment settings) to a valid MongoDB Atlas connection string. The backend does not start until it can connect to this database, which is required for registration, login, and meeting history.
+
 ### Authentication System
 
 * User Registration
@@ -125,5 +129,4 @@ zoom-clone/
 Full Stack Developer passionate about building scalable web applications and real-time communication platforms.
 
 ---
-
 

@@ -8,8 +8,8 @@ const login = async (req, res) => {
 
     const { username, password } = req.body;
 
-    if (!username || !password) {
-        return res.status(400).json({ message: "Please Provide" })
+    if (typeof username !== "string" || !username.trim() || typeof password !== "string" || !password) {
+        return res.status(httpStatus.BAD_REQUEST).json({ message: "Please provide a username and password." })
     }
 
     try {
@@ -40,18 +40,24 @@ const login = async (req, res) => {
 const register = async (req, res) => {
     const { name, username, password } = req.body;
 
+    if (typeof name !== "string" || !name.trim() ||
+        typeof username !== "string" || !username.trim() ||
+        typeof password !== "string" || !password) {
+        return res.status(httpStatus.BAD_REQUEST).json({ message: "Please provide your name, username, and password." })
+    }
 
     try {
-        const existingUser = await User.findOne({ username });
+        const normalizedUsername = username.trim();
+        const existingUser = await User.findOne({ username: normalizedUsername });
         if (existingUser) {
-            return res.status(httpStatus.FOUND).json({ message: "User already exists" });
+            return res.status(httpStatus.CONFLICT).json({ message: "User already exists" });
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
         const newUser = new User({
             name: name,
-            username: username,
+            username: normalizedUsername,
             password: hashedPassword
         });
 
@@ -60,7 +66,7 @@ const register = async (req, res) => {
         res.status(httpStatus.CREATED).json({ message: "User Registered" })
 
     } catch (e) {
-        res.json({ message: `Something went wrong ${e}` })
+        res.status(httpStatus.INTERNAL_SERVER_ERROR).json({ message: "Unable to register right now. Please try again." })
     }
 
 }
