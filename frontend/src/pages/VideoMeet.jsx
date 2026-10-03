@@ -525,22 +525,24 @@ export default function VideoMeetComponent() {
 
             {askForUsername === true ?
 
-                <div>
+                <div className={styles.lobbyContainer}>
 
 
                     <h2>Enter into Lobby </h2>
-                    <TextField id="outlined-basic" label="Username" value={username} onChange={e => setUsername(e.target.value)} variant="outlined" />
-                    <Button variant="contained" onClick={connect}>Connect</Button>
+                    <div className={styles.lobbyForm}>
+                        <TextField id="outlined-basic" label="Username" value={username} onChange={e => setUsername(e.target.value)} variant="outlined" />
+                        <Button variant="contained" onClick={connect}>Connect</Button>
+                    </div>
 
 
-                    <div>
+                    <div className={styles.lobbyPreview}>
                         <video ref={localVideoref} autoPlay muted></video>
                     </div>
 
                 </div> :
 
 
-                <div className={styles.meetVideoContainer}>
+                <div className={`${styles.meetVideoContainer} ${showModal ? styles.chatOpen : ""}`}>
 
                     {showModal ? <div className={styles.chatRoom}>
 

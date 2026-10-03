@@ -45,7 +45,7 @@ export default function History() {
     }
 
     return (
-        <div>
+        <div className="historyPage">
 
             <IconButton onClick={() => {
                 routeTo("/home")
@@ -59,7 +59,7 @@ export default function History() {
                         <>
 
 
-                            <Card key={i} variant="outlined">
+                            <Card className="historyCard" key={i} variant="outlined">
 
 
                                 <CardContent>

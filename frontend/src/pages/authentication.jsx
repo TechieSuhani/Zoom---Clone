@@ -68,14 +68,12 @@ export default function Authentication() {
 
     return (
         <ThemeProvider theme={defaultTheme}>
-            <Grid container component="main" sx={{ height: '100vh' }}>
+            <Grid container component="main" sx={{ minHeight: '100dvh' }}>
                 <CssBaseline />
                 <Grid
-                    item
-                    xs={false}
-                    sm={4}
-                    md={7}
+                    size={{ sm: 4, md: 7 }}
                     sx={{
+                        display: { xs: 'none', sm: 'block' },
                         backgroundImage: 'url(https://source.unsplash.com/random?wallpapers)',
                         backgroundRepeat: 'no-repeat',
                         backgroundColor: (t) =>
@@ -84,11 +82,11 @@ export default function Authentication() {
                         backgroundPosition: 'center',
                     }}
                 />
-                <Grid item xs={12} sm={8} md={5} component={Paper} elevation={6} square>
+                <Grid size={{ xs: 12, sm: 8, md: 5 }} component={Paper} elevation={6} square>
                     <Box
                         sx={{
-                            my: 8,
-                            mx: 4,
+                            my: { xs: 4, sm: 8 },
+                            mx: { xs: 3, sm: 4 },
                             display: 'flex',
                             flexDirection: 'column',
                             alignItems: 'center',
